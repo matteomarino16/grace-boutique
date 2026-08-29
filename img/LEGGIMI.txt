@@ -1,0 +1,28 @@
+FOTO DEL SITO
+=============
+
+Tutte le immagini sono per ora dei segnaposto a gradiente definiti in style.css,
+nel blocco :root --> sezione "IMMAGINI".
+
+Per usare le foto reali (prese da Instagram @graceboutique84 o scattate in negozio):
+
+1. Metti i file JPG in questa cartella /img
+2. Apri style.css e sostituisci il valore della variabile corrispondente.
+
+   Esempio, da:
+       --img-hero: radial-gradient(...), linear-gradient(...);
+   a:
+       --img-hero: url("img/hero.jpg");
+
+VARIABILI DA SOSTITUIRE
+-----------------------
+--img-hero        foto grande di apertura (consigliata 2000x1200 px)
+--img-donna       riga collezione "Donna"        (600x800)
+--img-curvy       riga collezione "Curvy"        (600x800)
+--img-accessori   riga collezione "Accessori"    (600x800)
+--img-arrivi      riga collezione "Nuovi arrivi" (600x800)
+--img-story       foto sezione "Chi siamo"       (800x1000)
+--shot-1 ... --shot-8   le otto foto della sezione "Vetrina" (800x1000)
+
+Le didascalie delle foto della vetrina si cambiano in index.html,
+dentro i tag <figcaption> della sezione #vetrina.
