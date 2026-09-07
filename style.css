@@ -54,18 +54,24 @@
     radial-gradient(120% 95% at 76% 14%, rgba(201,168,110,.5) 0%, transparent 56%),
     radial-gradient(95% 85% at 10% 88%, rgba(96,76,57,.6) 0%, transparent 62%),
     linear-gradient(158deg,#241f1a 0%,#4a3d30 44%,#17130f 100%);
-  --img-donna:
+  --img-abiti:
     radial-gradient(80% 70% at 30% 25%, rgba(238,220,196,.92), transparent 62%),
     linear-gradient(150deg,#b8976f,#63503e);
-  --img-curvy:
-    radial-gradient(80% 70% at 70% 30%, rgba(230,208,214,.92), transparent 62%),
-    linear-gradient(150deg,#a17c86,#54404a);
-  --img-accessori:
+  --img-tailleur:
+    radial-gradient(80% 70% at 62% 28%, rgba(226,229,233,.9), transparent 62%),
+    linear-gradient(150deg,#8b9199,#3d4249);
+  --img-costumi:
+    radial-gradient(80% 70% at 40% 34%, rgba(216,238,240,.9), transparent 62%),
+    linear-gradient(150deg,#7ba3a8,#2f4a4f);
+  --img-crochet:
+    radial-gradient(80% 70% at 52% 30%, rgba(246,236,214,.92), transparent 62%),
+    linear-gradient(150deg,#cdb68f,#6b5a42);
+  --img-occhiali:
+    radial-gradient(80% 70% at 44% 68%, rgba(232,226,214,.85), transparent 62%),
+    linear-gradient(150deg,#8a7d6c,#2b261f);
+  --img-orecchini:
     radial-gradient(80% 70% at 40% 70%, rgba(244,229,194,.92), transparent 62%),
     linear-gradient(150deg,#bf9f60,#57462b);
-  --img-arrivi:
-    radial-gradient(80% 70% at 60% 40%, rgba(212,224,218,.92), transparent 62%),
-    linear-gradient(150deg,#7a8d83,#36423d);
   --img-story:
     radial-gradient(72% 62% at 66% 18%, rgba(243,228,203,.78), transparent 64%),
     linear-gradient(160deg,#8a6f52,#2c241d);
@@ -114,6 +120,8 @@ p{margin:0 0 1.15em}
 p:last-child{margin-bottom:0}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 ::selection{background:var(--brass);color:#fff}
+/* l'attributo hidden deve vincere sul display: della lightbox */
+[hidden]{display:none!important}
 
 .wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--pad)}
 .section{padding-block:var(--sec)}
@@ -504,7 +512,7 @@ textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{
 .intro__text .link-arrow{margin-top:.6rem}
 
 .stats{
-  display:grid;grid-template-columns:repeat(4,1fr);
+  display:grid;grid-template-columns:repeat(3,1fr);
   gap:clamp(1.5rem,3vw,2.5rem);
   margin-top:clamp(3rem,7vw,6rem);
   border-top:1px solid var(--line);padding-top:clamp(1.8rem,3.4vw,2.8rem);
@@ -564,10 +572,12 @@ textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{
   transition:opacity .55s var(--ease),transform .8s var(--ease);
 }
 .crow-preview__img.on{opacity:1;transform:none}
-.crow-preview__img[data-key="donna"]{background-image:var(--img-donna)}
-.crow-preview__img[data-key="curvy"]{background-image:var(--img-curvy)}
-.crow-preview__img[data-key="accessori"]{background-image:var(--img-accessori)}
-.crow-preview__img[data-key="arrivi"]{background-image:var(--img-arrivi)}
+.crow-preview__img[data-key="abiti"]{background-image:var(--img-abiti)}
+.crow-preview__img[data-key="tailleur"]{background-image:var(--img-tailleur)}
+.crow-preview__img[data-key="costumi"]{background-image:var(--img-costumi)}
+.crow-preview__img[data-key="crochet"]{background-image:var(--img-crochet)}
+.crow-preview__img[data-key="occhiali"]{background-image:var(--img-occhiali)}
+.crow-preview__img[data-key="orecchini"]{background-image:var(--img-orecchini)}
 @media (hover:none),(max-width:900px){.crow-preview{display:none}}
 
 /* =========================================================
@@ -662,6 +672,7 @@ textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{
   display:grid;grid-template-columns:repeat(4,1fr);
   gap:1px;background:var(--line);border:1px solid var(--line);
 }
+.cards--3{grid-template-columns:repeat(3,1fr)}
 .card{
   background:var(--ivory);padding:clamp(1.5rem,2.8vw,2.6rem);
   display:flex;flex-direction:column;
@@ -687,6 +698,18 @@ textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{
   text-align:center;overflow:hidden;
 }
 .quotes .section__label{justify-content:center;margin-bottom:clamp(1.8rem,4vw,3rem)}
+.statement{
+  font-family:var(--ff-serif);font-weight:300;
+  font-size:clamp(1.75rem,1rem + 3.4vw,3.9rem);
+  line-height:1.16;letter-spacing:-.018em;
+  max-width:17ch;margin:0 auto;
+}
+.statement em{font-style:italic;color:var(--brass-lt)}
+.statement__sub{
+  color:rgba(247,243,237,.68);max-width:44ch;
+  margin:clamp(1.3rem,3vw,2rem) auto clamp(1.8rem,3.5vw,2.6rem);
+  font-size:var(--fs-small);
+}
 .quotes__stage{position:relative;min-height:clamp(11rem,22vw,14rem)}
 .q{
   position:absolute;inset:0;margin:0;
@@ -947,7 +970,7 @@ body.is-locked .dock{opacity:0;visibility:hidden;pointer-events:none}
 }
 
 @media (max-width:1024px){
-  .cards{grid-template-columns:repeat(2,1fr)}
+  .cards,.cards--3{grid-template-columns:repeat(2,1fr)}
   .intro__grid{grid-template-columns:1fr;gap:clamp(1.4rem,3vw,2rem)}
   .intro__claim{max-width:20ch}
   .hero__rail{display:none}
@@ -1015,6 +1038,21 @@ body.is-locked .dock{opacity:0;visibility:hidden;pointer-events:none}
   .header.menu-open .logo__text em{color:rgba(247,243,237,.6)}
   .header.menu-open .burger span{background:var(--ivory)}
 
+  /* HERO — l'occhiello si ancora sotto all'header e il blocco di testo
+     resta in basso: il centro diventa la foto, non un vuoto */
+  .hero{
+    min-height:100svh;
+    padding-top:calc(var(--hdr) + env(safe-area-inset-top) + 4rem);
+    padding-bottom:clamp(3rem,9vh,5rem);
+  }
+  .hero__content{position:static}
+  .hero__eyebrow{
+    position:absolute;left:var(--pad);right:var(--pad);
+    top:calc(var(--hdr) + env(safe-area-inset-top) + 1.4rem);
+    margin:0;
+  }
+  .hero__title{font-size:clamp(3.4rem,12.5vw,7rem)}
+
   /* layout */
   .story__grid{grid-template-columns:1fr;gap:clamp(2.5rem,7vw,3.5rem)}
   .story__media{max-width:26rem}
@@ -1034,10 +1072,12 @@ body.is-locked .dock{opacity:0;visibility:hidden;pointer-events:none}
     display:block;grid-area:thumb;
     aspect-ratio:3/4;background-size:cover;background-position:center;
   }
-  .crow__thumb[data-key="donna"]{background-image:var(--img-donna)}
-  .crow__thumb[data-key="curvy"]{background-image:var(--img-curvy)}
-  .crow__thumb[data-key="accessori"]{background-image:var(--img-accessori)}
-  .crow__thumb[data-key="arrivi"]{background-image:var(--img-arrivi)}
+  .crow__thumb[data-key="abiti"]{background-image:var(--img-abiti)}
+  .crow__thumb[data-key="tailleur"]{background-image:var(--img-tailleur)}
+  .crow__thumb[data-key="costumi"]{background-image:var(--img-costumi)}
+  .crow__thumb[data-key="crochet"]{background-image:var(--img-crochet)}
+  .crow__thumb[data-key="occhiali"]{background-image:var(--img-occhiali)}
+  .crow__thumb[data-key="orecchini"]{background-image:var(--img-orecchini)}
   .crow__idx{display:none}
   .crow__name{grid-area:name;align-self:end}
   .crow__desc{grid-area:desc;align-self:start}
@@ -1047,34 +1087,41 @@ body.is-locked .dock{opacity:0;visibility:hidden;pointer-events:none}
 
 /* ---- telefoni ---- */
 @media (max-width:640px){
-  :root{--sec:clamp(3.5rem,13vw,5rem)}
+  :root{--sec:clamp(4rem,14vw,6rem);--pad:1.35rem}
 
-  .hero{padding-bottom:clamp(4.5rem,16vh,6rem)}
-  .hero__title{line-height:.94}
-  .hero__bottom{flex-direction:column;align-items:stretch;gap:1.4rem}
-  .hero__lead{flex:1 1 auto;max-width:none}
-  .hero__actions{flex-direction:column;gap:.6rem}
-  .hero__actions .btn{width:100%}
+  .hero{padding-bottom:clamp(2.5rem,8vh,4rem)}
+  .hero__eyebrow{font-size:9.5px;letter-spacing:.28em}
+  .hero__title{
+    font-size:clamp(3.4rem,15.5vw,5rem);
+    line-height:.94;letter-spacing:-.025em;
+    margin-bottom:clamp(1.4rem,4vw,2rem);
+  }
+  .hero__bottom{flex-direction:column;align-items:stretch;gap:1.25rem;padding-top:1.25rem}
+  .hero__lead{flex:1 1 auto;max-width:none;font-size:.9375rem;line-height:1.7}
+  .hero__actions{flex-direction:column;gap:.55rem}
+  .hero__actions .btn{width:100%;min-height:50px}
   .hero__scroll{display:none}
 
   .stats{grid-template-columns:repeat(2,1fr);gap:1.6rem 1.2rem}
   .stat{padding-bottom:1.2rem;border-bottom:1px solid var(--line-2)}
+  .stat:last-child{grid-column:1/-1}
 
   .section__head--split{align-items:flex-start;gap:1.2rem}
+  .link-arrow{min-height:44px;align-items:center}
 
   .gallery{
     grid-template-columns:repeat(2,1fr);
     grid-auto-rows:auto;
-    gap:.45rem;
+    gap:.55rem;
   }
   .shot{aspect-ratio:3/4}
   .shot--tall{grid-row:span 1}
   .shot--wide{grid-column:span 1}
   /* su touch le didascalie restano visibili */
   .shot::after{opacity:1;background:linear-gradient(0deg,rgba(16,14,11,.72),rgba(16,14,11,0) 52%)}
-  .shot figcaption{opacity:1;transform:none;font-size:9px;letter-spacing:.14em}
+  .shot figcaption{opacity:1;transform:none;font-size:9.5px;letter-spacing:.12em;padding:.7rem .75rem}
 
-  .cards{grid-template-columns:1fr}
+  .cards,.cards--3{grid-template-columns:1fr}
   .card{padding:1.35rem 1.25rem}
   .card__num{margin-bottom:1.1rem}
 
@@ -1104,6 +1151,7 @@ body.is-locked .dock{opacity:0;visibility:hidden;pointer-events:none}
   .dock__label{display:none}
   .dock__btn--wa{width:48px;padding:0}
   .stats{grid-template-columns:1fr 1fr;gap:1.2rem .9rem}
+  .stat:last-child{grid-column:1/-1}
   .stat__lab{letter-spacing:.14em}
   .crow{grid-template-columns:56px 1fr auto;gap:.25rem .8rem}
   .crow__desc{font-size:.8125rem}
@@ -1111,6 +1159,9 @@ body.is-locked .dock{opacity:0;visibility:hidden;pointer-events:none}
 
 /* ---- schermi molto bassi in orizzontale ---- */
 @media (max-height:520px) and (orientation:landscape){
-  .hero{min-height:auto;padding-block:calc(var(--hdr) + 2rem) 3rem}
+  .hero{min-height:auto;padding-block:calc(var(--hdr) + 1.5rem) 2.5rem}
+  .hero__content{position:relative}
+  .hero__eyebrow{position:static;margin-bottom:1rem}
+  .hero__title{font-size:clamp(2.4rem,8vw,3.4rem)}
   .hero__scroll{display:none}
 }

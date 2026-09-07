@@ -17,10 +17,12 @@ Per usare le foto reali (prese da Instagram @graceboutique84 o scattate in negoz
 VARIABILI DA SOSTITUIRE
 -----------------------
 --img-hero        foto grande di apertura (consigliata 2000x1200 px)
---img-donna       riga collezione "Donna"        (600x800)
---img-curvy       riga collezione "Curvy"        (600x800)
---img-accessori   riga collezione "Accessori"    (600x800)
---img-arrivi      riga collezione "Nuovi arrivi" (600x800)
+--img-abiti       riga collezione "Abiti"        (600x800)
+--img-tailleur    riga collezione "Tailleur"     (600x800)
+--img-costumi     riga collezione "Costumi"      (600x800)
+--img-crochet     riga collezione "Crochet"      (600x800)
+--img-occhiali    riga collezione "Occhiali"     (600x800)
+--img-orecchini   riga collezione "Orecchini"    (600x800)
 --img-story       foto sezione "Chi siamo"       (800x1000)
 --shot-1 ... --shot-8   le otto foto della sezione "Vetrina" (800x1000)
 
